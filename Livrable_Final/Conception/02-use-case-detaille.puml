@@ -1,0 +1,55 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam actorStyle awesome
+skinparam defaultFontName Arial
+
+title DS2 - Cas d'utilisation détaillé (pilotage d'un projet)
+
+actor "Chef de projet" as PM
+actor "Membre d'équipe" as Member
+
+rectangle "Projet" {
+  usecase "Créer un projet" as UC1
+  usecase "Définir phases" as UC2
+  usecase "Définir tâches\n(entrées/activités/sorties)" as UC3
+  usecase "Définir dépendances\nFS/SS/FF/SF + décalage" as UC4
+  usecase "Affecter des membres" as UC5
+  usecase "Saisir une dépense réelle" as UC6
+  usecase "Enregistrer un contrôle qualité" as UC7
+  usecase "Enregistrer un risque" as UC8
+  usecase "Tracer une décision" as UC9
+  usecase "Mettre à jour l'avancement" as UC10
+  usecase "Consulter KPI / alertes" as UC11
+  usecase "Consulter Gantt" as UC12
+  usecase "Consulter PERT / chemin critique" as UC13
+  usecase "Vérifier l'absence de cycle" as UC14
+  usecase "Calculer les indicateurs\n(avancement, retard, coût, qualité)" as UC15
+}
+
+PM --> UC1
+PM --> UC2
+PM --> UC3
+PM --> UC4
+PM --> UC5
+PM --> UC6
+PM --> UC7
+PM --> UC8
+PM --> UC9
+PM --> UC11
+PM --> UC12
+PM --> UC13
+
+Member --> UC7
+Member --> UC8
+Member --> UC10
+Member --> UC11
+Member --> UC12
+
+UC4 .> UC14 : <<include>>
+UC11 .> UC15 : <<include>>
+UC12 .> UC15 : <<include>>
+UC13 .> UC15 : <<include>>
+UC10 .> UC15 : <<extend>>
+UC9 .> UC11 : <<extend>>
+@enduml

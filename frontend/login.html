@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connexion — Tableau de bord de conduite de projet</title>
+  <link rel="icon" href="/favicon.ico" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/app.css">
+  <script type="module" src="/assets/js/auth.js"></script>
+</head>
+<body>
+  <main class="login-page">
+    <section class="login-brand" aria-label="Présentation de l’application">
+      <div class="brand-line">
+        <span class="brand-mark" aria-hidden="true">DS2</span>
+        <div>
+          <div class="brand-name" style="font-size:15px">Tableau de bord</div>
+          <div class="brand-sub">Conduite de projet</div>
+        </div>
+      </div>
+      <div>
+        <h1>Pilotez vos projets avec des décisions fondées sur les faits.</h1>
+        <p class="lead" style="margin-top:14px">
+          Structurez les phases, les étapes et les responsabilités, suivez le triangle
+          coûts / délais / qualité et identifiez les actions correctives au bon moment.
+        </p>
+      </div>
+      <div class="login-points">
+        <div class="login-point">
+          <span class="ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          </span>
+          <div><strong>Indicateurs calculés depuis la base</strong><span>Avancement, retards, budget et qualité, avec formule accessible.</span></div>
+        </div>
+        <div class="login-point">
+          <span class="ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </span>
+          <div><strong>Gantt et réseau PERT</strong><span>Chemin critique, marges et comparaison des deux vues de planification.</span></div>
+        </div>
+        <div class="login-point">
+          <span class="ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <div><strong>Décisions tracées</strong><span>Contexte, justification, responsable et plan d’action pour chaque décision.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="login-form-wrap">
+      <div class="login-form">
+        <div>
+          <h2>Connexion</h2>
+          <p class="sub">Accédez à votre espace de pilotage.</p>
+        </div>
+        <div id="login-error" class="login-error" hidden role="alert"></div>
+        <form id="login-form" novalidate>
+          <div class="field" style="margin-bottom:14px">
+            <label for="email">Adresse e-mail</label>
+            <input class="input" id="email" name="email" type="email" autocomplete="username" required placeholder="prenom.nom@exemple.tn" value="chef@ds2.demo">
+          </div>
+          <div class="field" style="margin-bottom:18px">
+            <label for="password">Mot de passe</label>
+            <input class="input" id="password" name="password" type="password" autocomplete="current-password" required placeholder="Votre mot de passe">
+          </div>
+          <button class="btn btn-primary" type="submit" id="login-submit" style="width:100%">Se connecter</button>
+        </form>
+        <div class="demo-box">
+          <strong>Jeu de démonstration</strong><br>
+          Chef de projet : <code>chef@ds2.demo</code> / <code>Demo1234!</code><br>
+          Administrateur : <code>admin@ds2.demo</code> / <code>Demo1234!</code><br>
+          Membre : <code>membre@ds2.demo</code> — Lecteur : <code>moa@ds2.demo</code>
+        </div>
+        <p class="small muted" style="text-align:center;margin:0">Application de démonstration — données fictives.</p>
+      </div>
+    </section>
+  </main>
+  <noscript>Cette application nécessite JavaScript pour fonctionner.</noscript>
+</body>
+</html>

@@ -1,0 +1,61 @@
+@startgantt
+language fr
+printscale daily
+Project starts 2026-11-07
+
+<style>
+ganttDiagram {
+  task {
+    BackGroundColor #dbe8f5
+    LineColor #3d6f98
+  }
+  milestone {
+    BackGroundColor #163a5f
+    LineColor #163a5f
+  }
+}
+</style>
+
+title DS2 - Exemple de Gantt (Portail de suivi des demandes citoyennes)
+
+-- Cadrage --
+[Analyse des besoins] as [T1] starts 2026-11-07 and lasts 7 days and is colored in #8fb3d1
+[T1] is 100% completed
+[Validation du périmètre] as [T2] starts 2026-11-14 and lasts 2 days and is colored in #8fb3d1
+[T2] is 100% completed
+[T1] -> [T2]
+
+-- Conception --
+[Architecture applicative] as [T3] starts 2026-11-16 and lasts 6 days and is colored in #4f86b8
+[T3] is 100% completed
+[Maquettes UX/UI] as [T4] starts 2026-11-22 and lasts 6 days and is colored in #e3a23a
+[T4] is 75% completed
+[T2] -> [T3]
+[T2] -> [T4]
+[Cahier de recette] as [T5] starts 2026-11-28 and lasts 4 days and is colored in #c3cfda
+[T5] is 0% completed
+[T3] -> [T5]
+[T4] -> [T5]
+
+-- Développement --
+[API authentification et rôles] as [T6] starts 2026-11-28 and lasts 6 days and is colored in #4f86b8
+[T6] is 60% completed
+[Module projets et tâches] as [T7] starts 2026-12-04 and lasts 8 days and is colored in #d9534f
+[T7] is 35% completed
+[T3] -> [T6]
+[T6] -> [T7]
+[Intégration UI du tableau de bord] as [T8] starts 2026-12-04 and lasts 12 days and is colored in #d9534f
+[T8] is 10% completed
+[T4] -> [T8]
+[T6] -> [T8]
+
+-- Recette / Déploiement --
+[Tests fonctionnels] as [T11] starts 2026-12-22 and lasts 5 days and is colored in #c3cfda
+[T11] is 0% completed
+[Mise en production] as [T14] starts 2026-12-31 and lasts 6 days and is colored in #c3cfda
+[T14] is 0% completed
+[T11] -> [T14]
+
+[Go-live] happens 2027-01-06
+[T14] -> [Go-live]
+@endgantt

@@ -1,0 +1,38 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign center
+
+title DS2 - Séquence : mise à jour d'avancement et recalcul des indicateurs
+
+actor "Chef / Membre" as User
+participant "Frontend\n(ES modules)" as FE
+participant "API Flask\nBlueprint /api/v1" as API
+participant "Service permissions" as Perm
+participant "Service planning/metrics" as Svc
+database "PostgreSQL" as DB
+
+User -> FE : Saisit avancement / statut
+FE -> FE : Validation formulaire
+FE -> API : PATCH /tasks/{id}/progress\n+ cookie session + X-CSRF-Token
+API -> Perm : require_user() + can_update_task()
+Perm -> DB : Vérifie session, rôle, affectation
+DB --> Perm : OK
+
+alt Non autorisé / CSRF invalide
+  API --> FE : 401/403 + erreur JSON
+  FE --> User : Message d'erreur
+else Autorisé
+  API -> Svc : Appliquer règles de statut\n(done => 100 %, dates réelles)
+  Svc -> DB : UPDATE task + INSERT audit_log
+  DB --> Svc : Commit
+  API --> FE : 200 JSON tâche mise à jour
+  FE -> API : GET /projects/{id}/dashboard
+  API -> Svc : compute_metrics()
+  Svc -> DB : SELECT tâches, coûts, qualité, risques, dépendances
+  DB --> Svc : Données projet
+  Svc --> API : KPI + alertes + formules
+  API --> FE : 200 JSON dashboard
+  FE --> User : KPI, Gantt/état et alertes actualisés
+end
+@enduml

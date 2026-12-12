@@ -1,0 +1,47 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam rectangle {
+  RoundCorner 8
+}
+
+title DS2 - Réseau PERT / chemin critique (exemple)
+
+rectangle "Démarrage\nES=0 EF=0" as START #f2f6fa
+
+rectangle "A - Analyse des besoins\nDurée: 7 j\nES=0 EF=7\nLS=0 LF=7\nMarge=0" as A #f8d7da
+rectangle "B - Validation périmètre\nDurée: 2 j\nES=7 EF=9\nLS=7 LF=9\nMarge=0" as B #f8d7da
+rectangle "C - Architecture\nDurée: 6 j\nES=9 EF=15\nLS=9 LF=15\nMarge=0" as C #f8d7da
+rectangle "D - Maquettes UX/UI\nDurée: 6 j\nES=9 EF=15\nLS=15 LF=21\nMarge=6" as D #fff7e6
+rectangle "E - API auth/rôles\nDurée: 6 j\nES=15 EF=21\nLS=15 LF=21\nMarge=0" as E #f8d7da
+rectangle "F - Module projets/tâches\nDurée: 8 j\nES=21 EF=29\nLS=21 LF=29\nMarge=0" as F #f8d7da
+rectangle "G - Tableau de bord UI\nDurée: 12 j\nES=21 EF=33\nLS=26 LF=38\nMarge=5" as G #fff7e6
+rectangle "H - Tests fonctionnels\nDurée: 5 j\nES=33 EF=38\nLS=38 LF=43\nMarge=5" as H #fff7e6
+rectangle "I - Déploiement\nDurée: 6 j\nES=38 EF=44\nLS=43 LF=49\nMarge=5" as I #fff7e6
+rectangle "J - Go-live\nDurée: 0 j\nES=44 EF=44\nLS=49 LF=49\nMarge=5" as J #fff7e6
+
+rectangle "Fin projet\nDurée totale = 49 j" as END #f2f6fa
+
+START -[#c0392b,bold]-> A : FS
+A -[#c0392b,bold]-> B : FS
+B -[#c0392b,bold]-> C : FS
+B -[#7f8c8d]-> D : FS
+C -[#c0392b,bold]-> E : FS
+E -[#c0392b,bold]-> F : FS
+E -[#7f8c8d]-> G : FS
+D -[#7f8c8d]-> G : FS
+F -[#7f8c8d]-> H : FS
+G -[#7f8c8d]-> H : FS
+H -[#7f8c8d]-> I : FS
+I -[#7f8c8d]-> J : FS
+F -[#c0392b,bold]-> END : chemin critique
+J -[#7f8c8d]-> END
+
+legend right
+  Rouge = chemin critique (marge 0)
+  Jaune = tâche avec marge
+  ES/EF = dates au plus tôt
+  LS/LF = dates au plus tard
+  Marge totale = LS - ES
+endlegend
+@enduml

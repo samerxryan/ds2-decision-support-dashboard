@@ -1,0 +1,52 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+skinparam defaultFontName Arial
+
+title DS2 - Diagramme de cas d'utilisation global
+
+actor "Administrateur" as Admin
+actor "Chef de projet" as PM
+actor "Membre d'équipe" as Member
+actor "Lecteur / MOA" as Viewer
+
+rectangle "Système DS2 - Tableau de bord de conduite de projet" {
+  usecase "S'authentifier" as UC_Login
+  usecase "Consulter le tableau de bord" as UC_Dashboard
+  usecase "Consulter un projet" as UC_ViewProject
+  usecase "Gérer les utilisateurs\net les rôles" as UC_Users
+  usecase "Créer / modifier / archiver\nun projet" as UC_Project
+  usecase "Gérer les phases\net les tâches" as UC_Tasks
+  usecase "Gérer les dépendances\net affectations" as UC_Planning
+  usecase "Consulter Gantt / PERT\net indicateurs" as UC_Schedule
+  usecase "Saisir coûts / qualité /\nrisques / décisions" as UC_Tracking
+  usecase "Mettre à jour l'avancement\nd'une tâche affectée" as UC_Progress
+  usecase "Consulter le journal\net la synthèse" as UC_Report
+}
+
+Admin --|> PM
+PM --|> Member
+Member --|> Viewer
+
+Viewer --> UC_Login
+Viewer --> UC_Dashboard
+Viewer --> UC_ViewProject
+Viewer --> UC_Schedule
+Viewer --> UC_Report
+
+Member --> UC_Progress
+Member --> UC_Tracking
+
+PM --> UC_Project
+PM --> UC_Tasks
+PM --> UC_Planning
+PM --> UC_Tracking
+
+Admin --> UC_Users
+
+UC_Tracking .> UC_ViewProject : <<include>>
+UC_Schedule .> UC_ViewProject : <<include>>
+UC_Progress .> UC_ViewProject : <<include>>
+@enduml

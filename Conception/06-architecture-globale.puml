@@ -1,0 +1,51 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam componentStyle rectangle
+
+title DS2 - Architecture globale
+
+actor "Utilisateur\n(navigateur)" as User
+
+node "Poste client" {
+  [Frontend web\nHTML / CSS / JS ES modules\nChart.js local] as FE
+}
+
+node "Serveur applicatif" {
+  [Flask app factory\nBlueprint /api/v1] as API
+  [Auth / Session / CSRF] as Auth
+  [Services métier\npermissions, audit,\nmetrics, planning/CPM] as Svc
+  [SQLAlchemy ORM] as ORM
+  [Alembic / Flask-Migrate] as Mig
+}
+
+database "PostgreSQL\nds2 / ds2_test" as DB
+
+folder "Artefacts projet" {
+  [tests/ pytest]
+  [scripts/ seed/export]
+  [evidence/]
+  [Conception/ PlantUML]
+}
+
+User --> FE : HTTP(S)
+FE --> API : JSON fetch + cookie session\nX-CSRF-Token
+API --> Auth
+API --> Svc
+Svc --> ORM
+Auth --> ORM
+ORM --> DB
+Mig --> DB : migrations versionnées
+API --> FE : JSON / erreurs structurées
+
+note right of FE
+  Pages : login, dashboard,
+  projets, détail projet,
+  administration
+end note
+
+note right of Svc
+  KPI, alertes, Gantt,
+  PERT/CPM, journal
+end note
+@enduml
